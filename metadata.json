@@ -1,0 +1,6 @@
+{
+  "name": "Meu Barão do Tantra · AI",
+  "description": "Inteligência Emocional Artificial premium para mulheres que une IA conversacional, memória afetiva e presença simbólica contemplativa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

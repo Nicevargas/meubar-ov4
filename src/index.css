@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, system-ui, sans-serif;
+  --font-serif: "Georgia", "Playfair Display", serif;
+  --font-display: "Cinzel", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-gold: #c5a059;
+  --color-gold-hover: #dfb974;
+  --color-dark: #141210;
+  --color-card-bg: rgba(40, 36, 32, 0.6);
+  --color-gold-text: #c5a059;
+}
+
+:root {
+  --bg: #141210;
+  --card: rgba(40, 36, 32, 0.6);
+  --gold: #c5a059;
+  --gold-muted: rgba(197, 160, 89, 0.4);
+  --text-main: #e0d8d0;
+  --text-muted: #a0958a;
+}
+
+/* Base custom styles to look cinematic & premium */
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Fine-art gold gradient */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f0e2ca 0%, #c5a059 50%, #8e6d30 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gold background gradient for buttons */
+.gold-bg-gradient {
+  background: linear-gradient(135deg, #8e6d30 0%, #c5a059 50%, #f0e2ca 100%);
+}
+
+/* Glassmorphism panel premium */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(12px) saturate(110%);
+  -webkit-backdrop-filter: blur(12px) saturate(110%);
+  border: 1px solid rgba(197, 160, 89, 0.15);
+}
+
+.glass-gold-hover:hover {
+  border-color: rgba(197, 160, 89, 0.35);
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.08);
+  transition: all 0.3s ease;
+}
+
+/* Ambient glow as per design HTML */
+.ambient-glow {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 80%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(197, 160, 89, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* Custom chat bubble styles to align with design instructions */
+.chat-bubble-barao {
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Presence Tag style */
+.presence-tag {
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 10px;
+  text-transform: uppercase;
+  border: 1px solid var(--gold-muted);
+  color: var(--gold);
+  background: rgba(197, 160, 89, 0.05);
+}
+
+/* Micro animations from checklist */
+@keyframes breath {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+
+@keyframes pulse-aura {
+  0%, 100% { box-shadow: 0 0 15px rgba(197, 160, 89, 0.1); }
+  50% { box-shadow: 0 0 30px rgba(197, 160, 89, 0.25); }
+}
+
+.animate-breath {
+  animation: breath 8s ease-in-out infinite;
+}
+
+.animate-pulse-aura {
+  animation: pulse-aura 4s ease-in-out infinite;
+}
+
+.animate-slow-zoom {
+  transition: transform 12s ease-out;
+}
+.animate-slow-zoom:hover {
+  transform: scale(1.05);
+}
+
+/* Custom separator line with ornament center */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--gold);
+}
+.divider-ornament::before {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to left, var(--gold-muted), transparent);
+}
+.divider-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold-muted), transparent);
+}
+.divider-ornament:not(:empty)::before {
+  margin-right: 1.5rem;
+}
+.divider-ornament:not(:empty)::after {
+  margin-left: 1.5rem;
+}
+
+/* Soft cinematic fog layer overlay */
+.fog {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 16, 16, 0) 30%, rgba(9, 7, 7, 0.8) 100%);
+  pointer-events: none;
+}
